@@ -1,0 +1,17 @@
+/* خط Cairo — ملفات woff2 منفصلة عشان الصفحة تظهر بسرعة.
+   الخط العربي بيتحمّل بدري (preload) والنص بيظهر فوراً بخط النظام
+   وبعدين يتبدّل (font-display: swap). */
+
+@font-face{
+  font-family:'Cairo';
+  src:url('../assets/fonts/cairo-arabic.woff2') format('woff2');
+  font-weight:400 700;font-style:normal;font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC;
+}
+
+@font-face{
+  font-family:'Cairo';
+  src:url('../assets/fonts/cairo-latin.woff2') format('woff2');
+  font-weight:400 700;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212;
+}

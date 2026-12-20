@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليفري صان الحجر — كافيهات ومطاعم</title>
+<meta name="description" content="كل الكافيهات والمطاعم في صان الحجر وضواحيها في مكان واحد: اختار من أي مكان، حدد الطيار، وابعته على واتساب.">
+<meta name="theme-color" content="#0B241B">
+<meta property="og:title" content="دليفري صان الحجر — كافيهات ومطاعم">
+<meta property="og:description" content="اختار من أي كافيه أو مطعم، حدد الطيار، وابعته على واتساب.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دليفري صان الحجر">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <img class="brand-logo" id="brandLogo" alt="دليفري صان الحجر" src="assets/logo.svg">
+      <span class="brand-name" id="brandName">دليفري صان الحجر</span>
+    </a>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="السلة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.3 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.55L21 7H6"/></svg>
+      <span class="cart-count" id="cartCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero-simple" id="top">
+  <span class="hero-kicker" id="heroKicker">توصيل من الكافيهات والمطاعم · صان الحجر</span>
+  <h1 id="heroTitle">دليفري صان الحجر</h1>
+  <p id="heroTagline">اختار من أي كافيه أو مطعم، حدد الطيار، وابعته على واتساب.</p>
+</section>
+
+<main class="wrap">
+  <div class="search-row">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="input" id="searchInput" type="search" placeholder="دوّر على كافيه أو مطعم…" autocomplete="off" aria-label="بحث في الأماكن">
+  </div>
+
+  <div class="section-head"><h2>الأماكن</h2><span id="placesCount" class="section-count"></span></div>
+  <div id="placesRoot" class="places"></div>
+  <div class="empty-state" id="placesEmpty" hidden><b>مفيش أماكن لسه</b>الأماكن بتتضاف من صفحة الإدارة.</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><img id="footLogo" src="assets/logo.svg" alt=""><span id="footName">دليفري صان الحجر</span></div>
+      <div class="foot-lines" id="footLines"></div>
+    </div>
+    <div class="foot-install"><button class="install-btn" type="button" data-install-btn>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 18h.01"/></svg>
+      أضف الموقع على شاشتك</button></div>
+    <p class="foot-note">الدفع كاش للطيار. إحنا مش بنحصّل فلوس.</p>
+  </div>
+</footer>
+
+<!-- ================= منيو المكان ================= -->
+<div class="sheet" id="menuSheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="menuName">
+  <div class="sheet-head">
+    <img id="menuLogo" alt="">
+    <div class="sheet-head-main">
+      <h3 id="menuName">المنيو</h3>
+      <p id="menuMeta"></p>
+    </div>
+    <button class="icon-btn" id="menuClose" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="catbar" id="menuCats"></div>
+  <div class="sheet-scroll" id="menuList"></div>
+</div>
+
+<!-- ================= منتج ================= -->
+<div class="sheet" id="prodSheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="prodName">
+  <div class="sheet-media"><img id="prodImg" alt=""></div>
+  <button class="icon-btn sheet-close" id="prodClose" type="button" aria-label="إغلاق">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="sheet-scroll">
+    <p class="prod-from" id="prodFrom"></p>
+    <h3 id="prodName"></h3>
+    <p class="sheet-desc" id="prodDesc"></p>
+    <div id="prodOptions"></div>
+  </div>
+  <div class="sheet-foot">
+    <div class="qty"><button type="button" id="prodMinus" aria-label="أقل">−</button><b id="prodQty">1</b><button type="button" id="prodPlus" aria-label="أكتر">+</button></div>
+    <button class="btn btn-primary" id="prodAdd" type="button">أضف للسلة · <span id="prodPrice">0</span></button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- ================= السلة ================= -->
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="سلة الطلب">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">سلة الطلب</h2>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-scroll" id="cartView">
+    <div id="cartList"></div>
+    <div class="empty-state" id="cartEmpty" hidden><b>السلة فاضية</b>اختار من أي مكان تحت وابدأ الطلب.</div>
+  </div>
+
+  <div class="drawer-scroll" id="checkoutView" hidden>
+    <form id="checkoutForm" novalidate>
+      <div class="field">
+        <label for="cName">الاسم</label>
+        <input class="input" id="cName" type="text" placeholder="اسمك" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="cPhone">رقم موبايلك <span class="hint">(عشان الطيار يكلمك)</span></label>
+        <input class="input" id="cPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel">
+        <p class="err" id="phoneErr">اكتب رقم موبايلك صح.</p>
+      </div>
+      <div class="field">
+        <label for="cAddress">العنوان <span class="hint">(الشارع، العمارة، علامة مميزة)</span></label>
+        <textarea class="textarea" id="cAddress" placeholder="مثال: شارع الجيش، عمارة ١٢، الدور التاني، جنب الصيدلية"></textarea>
+        <p class="err" id="addressErr">اكتب العنوان عشان الطيار يوصلك.</p>
+      </div>
+      <div class="field">
+        <label for="cNotes">ملاحظات <span class="hint">(اختياري)</span></label>
+        <textarea class="textarea" id="cNotes" placeholder="أي طلب خاص…"></textarea>
+      </div>
+
+      <div class="fieldset-title">اختار الطيار</div>
+      <div class="driver-list" id="driverList"></div>
+      <div class="driver-empty" id="driverEmpty" hidden>
+        <b>مفيش طيارين متاحين دلوقتي</b>
+        <p>الطيارين بيتضافوا من صفحة الإدارة. لحد ما يضافوا، الطلب مش هيتنفّذ.</p>
+      </div>
+    </form>
+  </div>
+
+  <div class="drawer-scroll" id="sentView" hidden>
+    <div class="sent-box">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+      <h3>طلبك جاهز</h3>
+      <p>لو واتساب مفتحش لوحده، اضغط الزرار اللي تحت عشان تبعته للطيار.</p>
+      <a class="btn btn-wa btn-block" id="waFallback" href="#" target="_blank" rel="noopener">افتح واتساب وابعت للطيار</a>
+      <button class="btn btn-outline btn-block" id="newOrder" type="button" style="margin-top:8px">ابدأ طلب جديد</button>
+    </div>
+  </div>
+
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="totals" id="totals"></div>
+    <button class="btn btn-primary btn-block" id="toCheckout" type="button">متابعة الطلب</button>
+    <button class="btn btn-wa btn-block" id="sendWa" type="button" hidden>إرسال الطلب للطيار على واتساب</button>
+  </div>
+</aside>
+
+<!-- ================= التسطيب ================= -->
+<div class="install-sheet" id="installSheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle">
+  <div class="install-card" tabindex="-1">
+    <div class="install-head">
+      <b id="installSheetTitle">أضف الموقع على شاشتك</b>
+      <button class="icon-btn" id="installSheetClose" type="button" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="install-sub">كده بتفتحه بسرعة من غير ما تدوّر على اللينك كل مرة.</p>
+    <ol class="install-steps">
+      <li><span class="install-num">١</span><span>افتح الصفحة في <b>سفاري</b>.</span></li>
+      <li><span class="install-num">٢</span><span>دوس على زرار المشاركة <b>⬆️</b> تحت.</span></li>
+      <li><span class="install-num">٣</span><span>اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</span></li>
+    </ol>
+    <p class="install-note" id="installNote" hidden></p>
+    <button class="btn btn-primary btn-block" id="installSheetOk" type="button">تمام</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span></span></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/menus.js"></script>
+<script src="js/app.js"></script>
+<script src="js/install.js"></script>
+</body>
+</html>

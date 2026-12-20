@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-19T20:00:00.000Z",
+  "store": {
+    "name": "دليفري صان الحجر",
+    "kicker": "توصيل من الكافيهات والمطاعم · صان الحجر",
+    "tagline": "اختار من أي كافيه أو مطعم، حدد الطيار، وابعته على واتساب.",
+    "logo": "assets/logo.svg",
+    "notice": ""
+  },
+  "places": [
+    {
+      "id": "pl_sasa",
+      "name": "الصاصا كافيه",
+      "desc": "قهوة، حلويات، وعصائر",
+      "menuUrl": "https://abdelwahed2.github.io/sasa-cafe-menu/data/products.json",
+      "address": "تانيس، الشرقية",
+      "area": "صان الحجر وضواحيها",
+      "phone": "",
+      "whatsapp": "",
+      "active": true,
+      "sort": 1,
+      "logo": "https://abdelwahed2.github.io/sasa-cafe-menu/assets/logo.png"
+    },
+    {
+      "id": "pl_hcafe",
+      "name": "H Cafe",
+      "desc": "قهوة وحلويات",
+      "menuUrl": "https://abdelwahed2.github.io/hcafe-menu/data/products.json",
+      "address": "صان الحجر",
+      "area": "صان الحجر وضواحيها",
+      "phone": "",
+      "whatsapp": "",
+      "active": true,
+      "sort": 2,
+      "logo": "https://abdelwahed2.github.io/hcafe-menu/assets/logo.png"
+    }
+  ],
+  "drivers": []
+}
