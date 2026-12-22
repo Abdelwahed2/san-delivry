@@ -12,7 +12,7 @@
    ⚠️ لو غيّرت أي ملف من ملفات الموقع، غيّر رقم VERSION تحت.
    ============================================================ */
 
-var VERSION = 'v2';
+var VERSION = 'v3';
 var SHELL_CACHE = 'sandev-shell-' + VERSION;
 var DATA_CACHE = 'sandev-data-' + VERSION;
 var IMG_CACHE = 'sandev-img-' + VERSION;
