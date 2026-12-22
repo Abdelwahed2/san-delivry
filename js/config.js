@@ -35,7 +35,7 @@ window.MENU_CONFIG = {
      (زي لما تفتحها من مجلد على الموبايل). بدّل USERNAME وREPO
      بعد ما تعمل الريبو، وإلا الإدارة هتشتغل بالبيانات المحلية بس.
      ========================================================== */
-  liveDataUrl: 'https://USERNAME.github.io/REPO/data/places.json',
+  liveDataUrl: 'https://abdelwahed2.github.io/san-delivry/data/places.json',
 
   adminPasswordHash: ''
 };
