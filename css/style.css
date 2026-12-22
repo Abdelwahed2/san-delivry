@@ -630,7 +630,9 @@ border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);white-s
 .sheet-head h3{font-size:17.5px;margin:0}
 .sheet-head p{font-size:12px;color:var(--muted);margin-top:3px}
 .sheet-head .icon-btn{flex:none}
-#menuSheet .catbar{padding-top:2px;padding-bottom:10px}
+#menuSheet .catbar{flex:none;align-items:center;padding-top:6px;padding-bottom:10px;
+background:var(--bg);border-bottom:1px solid var(--line);position:relative;z-index:1}
+#menuSheet .chip{min-height:38px;display:inline-flex;align-items:center;font-size:13.5px;padding:0 16px}
 .prod-from{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
 .products{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:20px}
 @media(min-width:640px){.products{grid-template-columns:1fr 1fr 1fr}}
